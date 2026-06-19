@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Project Guide — Stop Building Dead Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0b0e;
+    --surface: #111318;
+    --surface2: #181c24;
+    --border: rgba(255,255,255,0.08);
+    --border-accent: rgba(255,255,255,0.15);
+    --text-primary: #f0f0f0;
+    --text-secondary: #8a8f9e;
+    --text-muted: #4a4f5e;
+    --accent: #6366f1;
+    --accent2: #22d3ee;
+    --accent3: #f59e0b;
+    --danger: #ef4444;
+    --success: #10b981;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,11,14,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .nav-brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-brand span {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text-primary); }
+
+  /* HERO */
+  .hero {
+    padding: 7rem 2rem 5rem;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -60%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(99,102,241,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(99,102,241,0.12);
+    border: 1px solid rgba(99,102,241,0.3);
+    color: #a5b4fc;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero h1 .strike {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .hero-stat-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* SECTION */
+  section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent2);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--accent2);
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .section-desc {
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+  }
+
+  /* DEAD PROJECTS */
+  .dead-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .dead-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .dead-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--danger), transparent);
+  }
+  .dead-card-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dead-icon {
+    font-size: 18px;
+  }
+  .dead-card-why {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .dead-tag {
+    display: inline-block;
+    margin-top: 0.75rem;
+    background: rgba(239,68,68,0.1);
+    color: #fca5a5;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(239,68,68,0.2);
+  }
+
+  /* PROBLEM BANNER */
+  .problem-banner {
+    background: rgba(239,68,68,0.06);
+    border: 1px solid rgba(239,68,68,0.2);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    margin-top: 1rem;
+  }
+  .problem-banner-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .problem-banner h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fca5a5;
+    margin-bottom: 0.4rem;
+  }
+  .problem-banner p {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+  }
+
+  /* WHAT MATTERS */
+  .criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .criteria-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .criteria-card.accent-1::before { background: linear-gradient(90deg, var(--accent), transparent); }
+  .criteria-card.accent-2::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+  .criteria-card.accent-3::before { background: linear-gradient(90deg, var(--accent3), transparent); }
+  .criteria-card.accent-4::before { background: linear-gradient(90deg, var(--success), transparent); }
+  .criteria-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .criteria-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+  .criteria-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 0.5rem;
+  }
+  .criteria-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* PROJECTS */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 2rem;
+  }
+  .filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-2px);
+  }
+  .project-card.expanded {
+    border-color: var(--accent);
+    grid-column: 1 / -1;
+  }
+  .project-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 0.75rem;
+  }
+  .project-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .project-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14.5px;
+    line-height: 1.4;
+    flex: 1;
+  }
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 0.75rem;
+  }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .tag-agent { background: rgba(99,102,241,0.15); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.25); }
+  .tag-rag { background: rgba(34,211,238,0.1); color: #67e8f9; border: 1px solid rgba(34,211,238,0.2); }
+  .tag-llm { background: rgba(245,158,11,0.12); color: #fcd34d; border: 1px solid rgba(245,158,11,0.2); }
+  .tag-ml { background: rgba(16,185,129,0.1); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.2); }
+  .tag-api { background: rgba(168,85,247,0.12); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.2); }
+  .tag-cv { background: rgba(239,68,68,0.1); color: #fca5a5; border: 1px solid rgba(239,68,68,0.2); }
+
+  .project-desc {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+  }
+  .level-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+  .level-badge.beginner { color: var(--success); }
+  .level-badge.intermediate { color: var(--accent3); }
+  .level-badge.advanced { color: var(--danger); }
+  .expand-hint {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* EXPANDED PROJECT */
+  .project-sop {
+    display: none;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .project-card.expanded .project-sop { display: block; }
+  .sop-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 700px) { .sop-grid { grid-template-columns: 1fr; } }
+  .sop-section {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+  }
+  .sop-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+  .sop-items {
+    list-style: none;
+  }
+  .sop-items li {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    padding: 3px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: 1.5;
+  }
+  .sop-items li::before {
+    content: '→';
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .steps-list {
+    counter-reset: step;
+    list-style: none;
+  }
+  .steps-list li {
+    counter-increment: step;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    padding: 4px 0;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .steps-list li::before {
+    content: counter(step);
+    background: var(--accent);
+    color: white;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .close-btn {
+    margin-top: 1.5rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .close-btn:hover {
+    border-color: var(--danger);
+    color: #fca5a5;
+  }
+
+  /* JOB KEYWORDS */
+  .keywords-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .keyword-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+  .keyword-role {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 0.75rem;
+    color: var(--accent2);
+  }
+  .keyword-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .kw-pill {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    padding: 3px 9px;
+    border-radius: 5px;
+    color: var(--text-secondary);
+  }
+
+  /* SOP STANDALONE */
+  .sop-standalone {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-top: 1rem;
+  }
+  .sop-step-row {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .sop-step-row:last-child { border-bottom: none; }
+  .sop-step-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    min-width: 30px;
+    padding-top: 2px;
+  }
+  .sop-step-content h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .sop-step-content p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  /* SEARCH */
+  .search-bar {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1.25rem;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 14px;
+    margin-bottom: 1.5rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .search-bar:focus { border-color: var(--accent); }
+  .search-bar::placeholder { color: var(--text-muted); }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    section { padding: 3rem 1rem; }
+    .sop-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand"><span></span> AI Project Guide</div>
+  <ul class="nav-links">
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#projects">50 Projects</a></li>
+    <li><a href="#sop">How to Build</a></li>
+    <li><a href="#jobs">Job Keywords</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">🎯 AI/ML Job Market Guide</div>
+  <h1>Stop building <span class="strike">dead projects.</span><br>Build <em>AI systems</em> that get you hired.</h1>
+  <p class="hero-sub">Every recruiter has seen your Todo app and Weather app. In the era of AI agents, these projects tell them nothing. This guide shows you exactly what to build — with full SOPs — to land roles in AI Engineering, LLM Development, and Agentic AI.</p>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num">50</div>
+      <div class="hero-stat-label">AI Projects</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">8</div>
+      <div class="hero-stat-label">Categories</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">5x</div>
+      <div class="hero-stat-label">More Interview Calls</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">₹25L+</div>
+      <div class="hero-stat-label">Roles Targeted</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<section id="problem">
+  <div class="section-label">Section 01 — The Problem</div>
+  <h2>Projects everyone is building (and why they're killing your career)</h2>
+  <p class="section-desc">These are the most overdone projects on every fresher's GitHub. Recruiters skip them without reading the code.</p>
+
+  <div class="dead-grid">
+    <div class="dead-card">
+      <div class="dead-card-name"><span class="dead-icon">🛒</span> E-Commerce App</div>
+      <div class="dead-card-why">React + Node CRUD with cart and orders. Zero AI, zero differentiation. 10,000 students built the exact same thing last month.</div>
+      <div class="dead-tag">❌ No AI Signal</div>
+    </div>
+    <div class="dead-card">
+      <div class="dead-card-name"><span class="dead-icon">🌦️</span> Weather App</div>
+      <div class="dead-card-why">OpenWeatherAPI + a fetch call. Any 2-hour tutorial. Demonstrates nothing about your problem-solving ability.</div>
+      <div class="dead-tag">❌ API Wrapper</div>
+    </div>
+    <div class="dead-card">
+      <div class="dead-card-name"><span class="dead-icon">✅</span> Todo List</div>
+      <div class="dead-card-why">The "Hello World" of full-stack. Even with Next.js + Supabase it signals zero depth of thinking.</div>
+      <div class="dead-tag">❌ Trivial Scope</div>
+    </div>
+    <div class="dead-card">
+      <div class="dead-card-name"><span class="dead-icon">💬</span> Basic Chatbot</div>
+      <div class="dead-card-why">A ChatGPT wrapper with a UI. No RAG, no memory, no agents, no tools. Every bootcamp graduate has this.</div>
+      <div class="dead-tag">❌ Just API Calls</div>
+    </div>
+    <div class="dead-card">
+      <div class="dead-card-name"><span class="dead-icon">📊</span> Dashboard / Analytics</div>
+      <div class="dead-card-why">Static data + Chart.js. No ML, no predictions, no intelligence. Looks impressive at first, signals nothing to AI recruiters.</div>
+      <div class="dead-tag">❌ No ML Component</div>
+    </div>
+    <div class="dead-card">
+      <div class="dead-card-name"><span class="dead-icon">🎬</span> Netflix Clone</div>
+      <div class="dead-card-why">TMDB API + React. A CSS exercise. The AI recruiter literally can't evaluate any AI skill from this project.</div>
+      <div class="dead-tag">❌ Frontend Only</div>
+    </div>
+    <div class="dead-card">
+      <div class="dead-card-name"><span class="dead-icon">📰</span> News Aggregator</div>
+      <div class="dead-card-why">RSS/NewsAPI fetch + filter. No NLP, no topic modeling, no personalization. Zero intelligence layer.</div>
+      <div class="dead-tag">❌ No Intelligence</div>
+    </div>
+    <div class="dead-card">
+      <div class="dead-card-name"><span class="dead-icon">🏦</span> Expense Tracker</div>
+      <div class="dead-card-why">CRUD with charts. What's the AI component? Nothing. Add anomaly detection or LLM categorization — then it matters.</div>
+      <div class="dead-tag">❌ Missing AI Layer</div>
+    </div>
+  </div>
+
+  <div class="problem-banner">
+    <div class="problem-banner-icon">⚠️</div>
+    <div>
+      <h3>The Real Problem in the AI Era</h3>
+      <p>Companies hiring for AI roles in 2025 want to see that you understand LLMs, RAG pipelines, agent frameworks (LangChain, CrewAI, AutoGen), vector databases, prompt engineering, and real-world deployment. A portfolio full of CRUD apps tells them you can follow a tutorial — not that you can build intelligent systems. The interview shortlist is going to students who show working AI projects with real architecture decisions.</p>
+    </div>
+  </div>
+
+  <br>
+  <div class="section-label" style="margin-top: 2rem;">What actually gets you hired</div>
+  <h2 style="margin-bottom: 1rem;">Four things every good AI project must show</h2>
+  <div class="criteria-grid">
+    <div class="criteria-card accent-1">
+      <div class="criteria-num">01</div>
+      <div class="criteria-title">AI/ML as the Core</div>
+      <div class="criteria-desc">The AI must be the product, not a feature sprinkled on top. If you remove the AI and the app still works, it's not an AI project.</div>
+    </div>
+    <div class="criteria-card accent-2">
+      <div class="criteria-num">02</div>
+      <div class="criteria-title">Real Architecture Decisions</div>
+      <div class="criteria-desc">Show that you chose between RAG vs fine-tuning, vector store vs keyword search, agents vs chains. Interviewers ask you to justify tradeoffs.</div>
+    </div>
+    <div class="criteria-card accent-3">
+      <div class="criteria-num">03</div>
+      <div class="criteria-title">Evaluation & Observability</div>
+      <div class="criteria-desc">Add LLM evals, logging, hallucination tracking. Any production AI system needs this. Showing it signals seniority.</div>
+    </div>
+    <div class="criteria-card accent-4">
+      <div class="criteria-num">04</div>
+      <div class="criteria-title">Real-World Problem Solved</div>
+      <div class="criteria-desc">Pick a problem you or someone actually has. Recruiters respond to "I built this to solve X because Y" much more than generic demos.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="projects">
+  <div class="section-label">Section 02 — 50 Project Ideas</div>
+  <h2>AI & Agentic Projects that get interviews</h2>
+  <p class="section-desc">Click any project to see the full SOP, tech stack, steps, and what it proves to recruiters.</p>
+
+  <input class="search-bar" type="text" id="projectSearch" placeholder="🔍  Search projects... (try 'RAG', 'agent', 'finance')" oninput="filterProjects()">
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="setFilter('all', this)">All 50</button>
+    <button class="filter-btn" onclick="setFilter('rag', this)">RAG & Search</button>
+    <button class="filter-btn" onclick="setFilter('agent', this)">AI Agents</button>
+    <button class="filter-btn" onclick="setFilter('llm', this)">LLM Apps</button>
+    <button class="filter-btn" onclick="setFilter('ml', this)">ML Systems</button>
+    <button class="filter-btn" onclick="setFilter('cv', this)">Computer Vision</button>
+    <button class="filter-btn" onclick="setFilter('api', this)">AI APIs</button>
+    <button class="filter-btn" onclick="setFilter('beginner', this)">Beginner</button>
+    <button class="filter-btn" onclick="setFilter('advanced', this)">Advanced</button>
+  </div>
+
+  <div class="projects-grid" id="projectsGrid"></div>
+</section>
+
+<hr class="divider">
+
+<section id="sop">
+  <div class="section-label">Section 03 — How to Execute</div>
+  <h2>Standard Operating Procedure for every project</h2>
+  <p class="section-desc">Follow these steps regardless of which project you pick. This is what separates a project that impresses from one that doesn't.</p>
+
+  <div class="sop-standalone">
+    <div class="sop-step-row">
+      <div class="sop-step-num">01</div>
+      <div class="sop-step-content">
+        <h4>Define the Problem Clearly</h4>
+        <p>Write a 2-line problem statement: "X people struggle with Y, which causes Z. I'll solve it using [AI technique]." This goes in your README and every interview answer. Without this, your project is just a tech demo.</p>
+      </div>
+    </div>
+    <div class="sop-step-row">
+      <div class="sop-step-num">02</div>
+      <div class="sop-step-content">
+        <h4>Design the Architecture First</h4>
+        <p>Draw a system diagram before writing code. Label each component: data ingestion → preprocessing → model/LLM → output → feedback loop. Post this in your README. Interviewers want to see you think in systems.</p>
+      </div>
+    </div>
+    <div class="sop-step-row">
+      <div class="sop-step-num">03</div>
+      <div class="sop-step-content">
+        <h4>Start with a Minimal Working Version</h4>
+        <p>Get the core AI functionality working in a single script first. No fancy UI. Just prove the AI component works. Commit this as v0.1. Many students waste weeks on UI before the AI works.</p>
+      </div>
+    </div>
+    <div class="sop-step-row">
+      <div class="sop-step-num">04</div>
+      <div class="sop-step-content">
+        <h4>Add Evaluation from Day One</h4>
+        <p>For LLM projects: add a small eval set of 10-20 test cases and measure accuracy. For ML: track metrics with MLflow or Weights & Biases. This is what production AI looks like. Put eval results in your README.</p>
+      </div>
+    </div>
+    <div class="sop-step-row">
+      <div class="sop-step-num">05</div>
+      <div class="sop-step-content">
+        <h4>Document What Didn't Work</h4>
+        <p>Include a "Lessons Learned" section in your README. "I tried naive chunking first but hallucination rate was 40%. Switched to semantic chunking — dropped to 8%." This one paragraph signals more maturity than 10x the code.</p>
+      </div>
+    </div>
+    <div class="sop-step-row">
+      <div class="sop-step-num">06</div>
+      <div class="sop-step-content">
+        <h4>Deploy and Share a Live Demo</h4>
+        <p>Deploy on Hugging Face Spaces, Streamlit Cloud, or Railway. Get a URL. Paste it in your LinkedIn and resume. Recruiters who can actually click and try your project are 5x more likely to shortlist you.</p>
+      </div>
+    </div>
+    <div class="sop-step-row">
+      <div class="sop-step-num">07</div>
+      <div class="sop-step-content">
+        <h4>Write a LinkedIn Post About It</h4>
+        <p>One post explaining "I built X, here's what I learned about RAG/agents/LLMs" gets you 10x more recruiter attention than just updating your GitHub. Lead with the problem, end with the demo link and 3 key technical learnings.</p>
+      </div>
+    </div>
+    <div class="sop-step-row">
+      <div class="sop-step-num">08</div>
+      <div class="sop-step-content">
+        <h4>Prepare Your Interview Story</h4>
+        <p>Practice the STAR story: "I built a RAG pipeline for legal documents. The challenge was retrieval quality — I tried X but it failed, then switched to Y because Z. The result was 80% reduction in hallucinations. Here's the demo." That's a hiring story.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="jobs">
+  <div class="section-label">Section 04 — Job Targeting</div>
+  <h2>Match your projects to the role you want</h2>
+  <p class="section-desc">These are the exact keywords ATS systems and AI recruiters scan for. Make sure your README, LinkedIn, and resume include them.</p>
+
+  <div class="keywords-grid">
+    <div class="keyword-card">
+      <div class="keyword-role">🤖 AI Engineer / LLM Engineer</div>
+      <div class="keyword-pills">
+        <span class="kw-pill">LangChain</span><span class="kw-pill">RAG Pipeline</span><span class="kw-pill">Vector DB</span><span class="kw-pill">Prompt Engineering</span><span class="kw-pill">LLM Fine-tuning</span><span class="kw-pill">ChromaDB</span><span class="kw-pill">Pinecone</span><span class="kw-pill">OpenAI API</span><span class="kw-pill">FAISS</span><span class="kw-pill">LlamaIndex</span><span class="kw-pill">Hallucination Eval</span>
+      </div>
+    </div>
+    <div class="keyword-card">
+      <div class="keyword-role">🧠 AI Agentic Developer</div>
+      <div class="keyword-pills">
+        <span class="kw-pill">CrewAI</span><span class="kw-pill">AutoGen</span><span class="kw-pill">LangGraph</span><span class="kw-pill">Tool Use</span><span class="kw-pill">Function Calling</span><span class="kw-pill">Multi-Agent</span><span class="kw-pill">ReAct</span><span class="kw-pill">Orchestration</span><span class="kw-pill">Memory Systems</span><span class="kw-pill">MCP</span><span class="kw-pill">Agent Loops</span>
+      </div>
+    </div>
+    <div class="keyword-card">
+      <div class="keyword-role">📊 ML Engineer</div>
+      <div class="keyword-pills">
+        <span class="kw-pill">PyTorch</span><span class="kw-pill">Scikit-learn</span><span class="kw-pill">MLflow</span><span class="kw-pill">Feature Engineering</span><span class="kw-pill">Model Deployment</span><span class="kw-pill">FastAPI</span><span class="kw-pill">Hugging Face</span><span class="kw-pill">ONNX</span><span class="kw-pill">Experiment Tracking</span><span class="kw-pill">Data Pipeline</span>
+      </div>
+    </div>
+    <div class="keyword-card">
+      <div class="keyword-role">👁️ Computer Vision Engineer</div>
+      <div class="keyword-pills">
+        <span class="kw-pill">YOLOv8</span><span class="kw-pill">OpenCV</span><span class="kw-pill">Object Detection</span><span class="kw-pill">Image Segmentation</span><span class="kw-pill">CNN</span><span class="kw-pill">EfficientNet</span><span class="kw-pill">Roboflow</span><span class="kw-pill">TensorRT</span><span class="kw-pill">Real-time Inference</span><span class="kw-pill">Edge Deployment</span>
+      </div>
+    </div>
+    <div class="keyword-card">
+      <div class="keyword-role">💬 NLP / Conversational AI</div>
+      <div class="keyword-pills">
+        <span class="kw-pill">Transformers</span><span class="kw-pill">BERT</span><span class="kw-pill">Sentiment Analysis</span><span class="kw-pill">Entity Recognition</span><span class="kw-pill">Text Classification</span><span class="kw-pill">Embeddings</span><span class="kw-pill">Semantic Search</span><span class="kw-pill">Dialog Systems</span><span class="kw-pill">ASR</span>
+      </div>
+    </div>
+    <div class="keyword-card">
+      <div class="keyword-role">☁️ AI Platform / MLOps</div>
+      <div class="keyword-pills">
+        <span class="kw-pill">Docker</span><span class="kw-pill">Kubernetes</span><span class="kw-pill">CI/CD for ML</span><span class="kw-pill">Model Monitoring</span><span class="kw-pill">BentoML</span><span class="kw-pill">Airflow</span><span class="kw-pill">AWS SageMaker</span><span class="kw-pill">Vertex AI</span><span class="kw-pill">Model Registry</span><span class="kw-pill">Data Versioning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built for AI students in India 🇮🇳 &mdash; Focus on depth over breadth. One great AI project beats ten dead CRUD apps. &nbsp;|&nbsp; Curated by Chaitanya • AI Engineering Trainer
+</footer>
+
+<script>
+const projects = [
+  {
+    num: "01", title: "Legal Document RAG Assistant",
+    tags: ["rag","llm"], tagLabels: ["RAG","LLM"],
+    level: "intermediate",
+    desc: "Upload contracts/legal docs and ask questions. Answers cite exact clauses. Shows real RAG architecture with chunking strategy.",
+    stack: ["LangChain", "ChromaDB", "PyMuPDF", "FastAPI", "Streamlit"],
+    why: ["Demonstrates RAG pipeline end-to-end", "Chunking strategy decisions (semantic vs fixed)", "Citation and grounding of answers", "Real enterprise use case"],
+    steps: ["Parse PDFs with PyMuPDF, extract text per section", "Chunk using semantic splitter (not naive fixed-size)", "Embed with sentence-transformers, store in ChromaDB", "Build retriever with MMR reranking", "Add LLM answer generation with source citation", "Eval: test 20 questions, measure hallucination rate", "Deploy on Streamlit Cloud with demo docs included"],
+    jobsFor: "LLM Engineer, AI Engineer, RAG Specialist"
+  },
+  {
+    num: "02", title: "Multi-Agent Research Synthesizer",
+    tags: ["agent","llm"], tagLabels: ["Agent","LLM"],
+    level: "advanced",
+    desc: "Give a research topic, multiple AI agents search the web, read papers, debate findings, and produce a structured report.",
+    stack: ["CrewAI", "LangChain", "Serper API", "OpenAI GPT-4", "FastAPI"],
+    why: ["Multi-agent orchestration with CrewAI", "Role-based agents (researcher, critic, writer)", "Shows understanding of agent communication", "Portfolio centerpiece for agentic AI roles"],
+    steps: ["Define agent roles: Researcher, Analyst, Critic, Writer", "Set up CrewAI crew with task dependencies", "Give Researcher web search + arXiv access tools", "Analyst synthesizes, Critic challenges assumptions", "Writer produces structured Markdown report", "Add memory so agents don't repeat searches", "Deploy with FastAPI, accept topic via POST request"],
+    jobsFor: "Agentic AI Engineer, AI Architect"
+  },
+  {
+    num: "03", title: "Real-Time Stock Analyst Agent",
+    tags: ["agent","api","llm"], tagLabels: ["Agent","API","LLM"],
+    level: "intermediate",
+    desc: "Agent fetches live stock data, news, financial ratios and produces buy/hold/sell reasoning with confidence scores.",
+    stack: ["LangGraph", "yfinance", "NewsAPI", "OpenAI", "Streamlit"],
+    why: ["Tool-use and function calling patterns", "LangGraph for stateful agent loops", "Real data integration (not mock)", "Finance domain = high-value hiring vertical"],
+    steps: ["Set up LangGraph state machine for the agent loop", "Add tools: get_stock_price, get_news, get_financials", "Implement ReAct reasoning loop (Reason → Act → Observe)", "Add confidence scoring to recommendations", "Store analysis history in SQLite for tracking", "Build Streamlit UI with watchlist and charts", "Add disclaimer and evaluation harness"],
+    jobsFor: "AI Engineer, Quant AI Developer, LLM Engineer"
+  },
+  {
+    num: "04", title: "Code Review AI Agent",
+    tags: ["agent","llm"], tagLabels: ["Agent","LLM"],
+    level: "intermediate",
+    desc: "GitHub PR bot that reviews code, identifies bugs, suggests improvements, and checks for security issues automatically.",
+    stack: ["LangChain", "GitHub API", "OpenAI", "FastAPI", "webhooks"],
+    why: ["Real production deployment (webhook-driven)", "Domain-specific prompting for code quality", "Tool use: diff parsing, GitHub API", "DevTools is a top hiring category"],
+    steps: ["Set up GitHub webhook on PR events", "Parse PR diff to extract changed code", "Design system prompt for code review persona", "Check: bugs, security, performance, style", "Post structured review as GitHub comment", "Add severity labels (critical/warning/info)", "Track false positives over time with a feedback button"],
+    jobsFor: "AI Engineer, DevTool Builder, LLM Product Engineer"
+  },
+  {
+    num: "05", title: "Customer Support AI with Escalation",
+    tags: ["agent","rag","llm"], tagLabels: ["Agent","RAG","LLM"],
+    level: "intermediate",
+    desc: "RAG-powered support bot that answers from a knowledge base, detects frustration, and escalates complex cases to humans.",
+    stack: ["LangChain", "Pinecone", "OpenAI", "Twilio", "FastAPI"],
+    why: ["Production pattern: RAG + fallback logic", "Sentiment detection for escalation trigger", "Multi-turn conversation with memory", "Direct enterprise use case = interview gold"],
+    steps: ["Build KB from docs/FAQs using text splitters", "Store in Pinecone with metadata filtering", "Add conversation memory (last 10 turns)", "Add sentiment analysis for frustration detection", "Implement escalation logic: route to human queue", "Build admin dashboard showing handoff stats", "Evaluate: response accuracy + escalation precision"],
+    jobsFor: "Conversational AI Engineer, CX AI Developer"
+  },
+  {
+    num: "06", title: "Medical Symptom Triage Assistant",
+    tags: ["rag","llm"], tagLabels: ["RAG","LLM"],
+    level: "advanced",
+    desc: "Symptom checker that pulls from medical knowledge base, gives urgency levels (ER/Doctor/Self-care), with clear disclaimers.",
+    stack: ["LlamaIndex", "ChromaDB", "BioMedBERT", "FastAPI", "React"],
+    why: ["High-stakes domain shows responsible AI thinking", "Medical ontology and knowledge graph integration", "Hallucination evaluation is critical and demonstrable", "Rare domain = instant interview differentiation"],
+    steps: ["Curate medical knowledge base from PubMed/Mayo Clinic", "Use BioMedBERT for domain-specific embeddings", "Build 3-level triage: emergency/doctor/self-care", "Add hard safety rules: never diagnose, always recommend doctor", "Implement strict eval with medical professional test cases", "Add confidence threshold: below 70%, refuse to answer", "Log all queries for safety audit trail"],
+    jobsFor: "HealthTech AI Engineer, LLM Safety Engineer"
+  },
+  {
+    num: "07", title: "YouTube Content Strategy Agent",
+    tags: ["agent","llm","api"], tagLabels: ["Agent","LLM","API"],
+    level: "beginner",
+    desc: "Give a channel niche, agent researches trending topics, analyzes competitors, and generates a 30-day content calendar.",
+    stack: ["LangChain", "YouTube Data API", "OpenAI", "Streamlit"],
+    why: ["Beginner-friendly agent with real tool use", "Creators and marketers are a huge use case", "Shows multi-step planning capability", "Easy to demo and explain in interviews"],
+    steps: ["Connect YouTube Data API for trending video fetch", "Build trend analyzer: views/engagement ratios", "Add competitor channel analysis tool", "Generate topic clusters from trend data", "Create 30-day calendar with hooks and descriptions", "Add SEO keyword suggestion per video", "Build Streamlit UI with niche input and calendar export"],
+    jobsFor: "AI Product Engineer, LLM Developer"
+  },
+  {
+    num: "08", title: "Resume Screener & Ranker",
+    tags: ["llm","ml","api"], tagLabels: ["LLM","ML","API"],
+    level: "beginner",
+    desc: "Upload JD + multiple resumes. AI ranks candidates by fit score with reasoning, highlights gaps and strong matches.",
+    stack: ["OpenAI GPT-4", "PyPDF2", "FastAPI", "React", "SQLite"],
+    why: ["Extremely relatable problem for any company", "Structured output from LLMs (JSON mode)", "Bulk processing and ranking logic", "Easy to show live in interviews"],
+    steps: ["Parse JD to extract required skills/experience", "Extract text from PDF resumes with PyPDF2", "Score each resume: skills match, experience fit, red flags", "Use GPT-4 JSON mode for structured output", "Rank candidates and generate summary table", "Add explanation for each score (show reasoning)", "Build simple React UI with drag-drop resume upload"],
+    jobsFor: "AI Engineer, HR Tech Developer, LLM Product"
+  },
+  {
+    num: "09", title: "Personal Finance AI Advisor",
+    tags: ["llm","agent","rag"], tagLabels: ["LLM","Agent","RAG"],
+    level: "intermediate",
+    desc: "Upload bank statements, AI categorizes spending, identifies patterns, and gives personalized saving/investment advice.",
+    stack: ["LangChain", "Pandas", "OpenAI", "Plotly", "Streamlit"],
+    why: ["Personal finance is universally relatable", "CSV/document parsing + LLM analysis combo", "Actionable output (not just analysis)", "Privacy-first architecture = design story"],
+    steps: ["Build CSV parser for bank statements (HDFC/SBI formats)", "Auto-categorize transactions with LLM classification", "Detect spending patterns and anomalies", "Compare spending vs Indian average by category", "Generate personalized advice (SIP, savings targets)", "Build interactive Streamlit dashboard with Plotly charts", "Add goal-setting feature (e.g. buy bike in 6 months)"],
+    jobsFor: "FinTech AI Engineer, LLM Product Developer"
+  },
+  {
+    num: "10", title: "AI Interview Coach",
+    tags: ["llm","agent"], tagLabels: ["LLM","Agent"],
+    level: "beginner",
+    desc: "Practice job interviews with AI. Get questions based on your role/JD, give voice/text answers, receive detailed feedback.",
+    stack: ["OpenAI", "Whisper", "LangChain", "FastAPI", "React"],
+    why: ["Highly shareable — users become your marketing", "Whisper ASR integration adds voice AI skill", "Feedback generation requires careful prompting", "Meta-relevance: you built the tool that could coach you"],
+    steps: ["Accept JD input and extract key competencies", "Generate role-specific question bank with Bloom's taxonomy", "Add voice input with Whisper transcription", "Score answers: relevance, clarity, examples, confidence", "Generate improvement tips and model answer", "Track progress across sessions with SQLite", "Add mock technical interview mode with coding questions"],
+    jobsFor: "EdTech AI Engineer, LLM Application Developer"
+  },
+  {
+    num: "11", title: "Smart Email Triage Agent",
+    tags: ["agent","llm"], tagLabels: ["Agent","LLM"],
+    level: "intermediate",
+    desc: "Connects to Gmail/Outlook, reads inbox, auto-categorizes, drafts replies for low-importance mails, flags urgent ones.",
+    stack: ["LangGraph", "Gmail API", "OpenAI", "FastAPI", "React"],
+    why: ["Real agentic loop: read → decide → act", "OAuth integration shows practical deployment", "Multi-label classification + draft generation", "Enterprise productivity AI is a hot hiring area"],
+    steps: ["OAuth 2.0 setup for Gmail API access", "Fetch and parse emails with metadata", "Classify: urgent/reply-needed/FYI/spam", "Draft replies for standard queries using LLM", "Flag high-priority with Slack/SMS notification", "Learn user preferences from feedback (reinforce)", "Deploy as Chrome extension or web dashboard"],
+    jobsFor: "Productivity AI Engineer, Enterprise AI Developer"
+  },
+  {
+    num: "12", title: "Podcast to Knowledge Graph",
+    tags: ["llm","rag","ml"], tagLabels: ["LLM","RAG","ML"],
+    level: "advanced",
+    desc: "Transcribe podcasts, extract entities and relationships, build an interactive knowledge graph you can query with natural language.",
+    stack: ["Whisper", "spaCy", "Neo4j", "LangChain", "D3.js"],
+    why: ["Combines ASR + NLP + Graph DB + LLM — rare skill combo", "Knowledge graph is an emerging enterprise use case", "Interactive visualization impresses in demos", "Shows systems thinking across multiple AI components"],
+    steps: ["Transcribe audio with Whisper API", "Run NER with spaCy (people, orgs, concepts)", "Extract relationships using LLM (triples: subject-relation-object)", "Store graph in Neo4j with Cypher schema", "Build LLM query layer over graph (text → Cypher)", "Build D3.js interactive visualization", "Add timeline view: how topics evolved across episodes"],
+    jobsFor: "AI Engineer, Knowledge Engineering, Graph AI Developer"
+  },
+  {
+    num: "13", title: "Agri Advisory AI for Farmers",
+    tags: ["rag","llm","agent"], tagLabels: ["RAG","LLM","Agent"],
+    level: "intermediate",
+    desc: "Regional language chatbot advising farmers on crop selection, disease identification, weather-based actions, and government schemes.",
+    stack: ["IndicBERT", "LangChain", "OpenAI", "Weather API", "FastAPI"],
+    why: ["India-specific = direct value to society + impact story", "Multilingual NLP is a sought-after skill", "Domain-specific RAG from agricultural knowledge bases", "Social impact AI is increasingly valued by top companies"],
+    steps: ["Build knowledge base from ICAR/Krishi Vigyan docs", "Add IndicBERT for Telugu/Hindi/Tamil query understanding", "Integrate real-time weather API for crop advisories", "Add disease identification from photo (use plant disease dataset)", "Include government scheme database (PM-KISAN, etc.)", "Build WhatsApp bot interface (Twilio)", "Eval with agricultural domain expert test cases"],
+    jobsFor: "AI for Social Good, LLM Engineer, India-focused AI"
+  },
+  {
+    num: "14", title: "AI-Powered Code Debugger",
+    tags: ["llm","agent"], tagLabels: ["LLM","Agent"],
+    level: "beginner",
+    desc: "Paste code + error stack trace. AI explains the bug, identifies root cause, proposes fix, and explains why it works.",
+    stack: ["OpenAI GPT-4", "LangChain", "FastAPI", "React", "Monaco Editor"],
+    why: ["Developer tool = devs will actually use and share it", "Chain-of-thought prompting for step-by-step reasoning", "Monaco editor shows frontend AI integration skill", "Easy to demo in any technical interview"],
+    steps: ["Set up Monaco Editor for code input with syntax highlight", "Parse error messages to extract key context", "Build CoT prompt: explain error → identify root cause → fix → explain", "Add language detection (Python/JS/Java/C++)", "Include test suggestion for the fixed code", "Add 'similar bugs I've seen' from code snippet database", "Deploy on Vercel with example bugs pre-loaded"],
+    jobsFor: "Developer Tools AI, LLM Product Engineer"
+  },
+  {
+    num: "15", title: "Multi-Modal Product Catalog AI",
+    tags: ["cv","llm","rag"], tagLabels: ["CV","LLM","RAG"],
+    level: "advanced",
+    desc: "Upload product images + descriptions. Build a searchable catalog where you can search by image, text, or natural language ('red dress under ₹2000').",
+    stack: ["CLIP", "ChromaDB", "FastAPI", "OpenAI", "React"],
+    why: ["Multi-modal = cutting edge and rare on portfolios", "CLIP embeddings for image+text joint search space", "E-commerce AI is a massive hiring vertical", "Shows understanding of embedding spaces and retrieval"],
+    steps: ["Embed product images with CLIP model", "Embed product text descriptions with same CLIP model", "Store combined embeddings in ChromaDB", "Build search: accepts image OR text OR both", "Add natural language filter parsing (price, color, size)", "Return ranked results with similarity scores", "Build React UI with image upload + text search combo"],
+    jobsFor: "Multi-modal AI Engineer, E-commerce AI Developer"
+  },
+  {
+    num: "16", title: "Fake News Detection Pipeline",
+    tags: ["ml","llm","api"], tagLabels: ["ML","LLM","API"],
+    level: "intermediate",
+    desc: "Paste a news headline or article. System checks against verified sources, detects manipulation patterns, gives credibility score.",
+    stack: ["BERT", "NewsAPI", "LangChain", "FastAPI", "Streamlit"],
+    why: ["Socially important = great story in interviews", "Multi-source fact-checking logic", "Fine-tuned BERT for misinformation classification", "Requires careful evaluation and threshold design"],
+    steps: ["Fine-tune BERT on LIAR dataset for claim classification", "Build source credibility database (domain scores)", "Add claim decomposition: break article into verifiable claims", "Check each claim against NewsAPI + Wikipedia", "Aggregate scores: model confidence + source agreement", "Show evidence for and against each claim", "Eval: measure precision/recall on test set from journalism school"],
+    jobsFor: "Trust & Safety AI, NLP Engineer, Responsible AI"
+  },
+  {
+    num: "17", title: "Voice-Controlled Home Automation LLM",
+    tags: ["llm","agent","api"], tagLabels: ["LLM","Agent","API"],
+    level: "intermediate",
+    desc: "Natural language voice commands control smart home devices. 'Turn off all lights except bedroom and set AC to 24' — works.",
+    stack: ["Whisper", "LangChain", "Home Assistant", "FastAPI", "React"],
+    why: ["IoT + AI = differentiated combination", "Intent parsing from natural language is a core LLM skill", "Multi-device orchestration is complex agentic behavior", "Hardware integration makes it memorable in demos"],
+    steps: ["Set up Whisper for real-time voice transcription", "Build intent classifier: device, action, parameters", "Map intents to Home Assistant API commands", "Handle ambiguity: 'lights' → ask which room?", "Add context memory: 'the same as yesterday evening'", "Build confirmation flow for irreversible actions", "Add scheduled automation with natural language scheduling"],
+    jobsFor: "Edge AI Engineer, IoT AI Developer, LLM Engineer"
+  },
+  {
+    num: "18", title: "Automated Data Analysis Agent",
+    tags: ["agent","llm","ml"], tagLabels: ["Agent","LLM","ML"],
+    level: "intermediate",
+    desc: "Upload any CSV. Agent writes and runs Python code to analyze it, creates charts, finds patterns, and writes a full report.",
+    stack: ["LangChain Code Interpreter", "Pandas", "Matplotlib", "OpenAI", "Streamlit"],
+    why: ["Code generation + execution is a key agentic pattern", "Every company has data analysts — this is directly applicable", "Self-healing code: agent fixes its own errors", "Pandas + Matplotlib + LLM combo is a core skill"],
+    steps: ["Build sandboxed Python executor (Docker or E2B)", "Agent writes Pandas code to explore dataset", "Auto-detect column types: numeric, categorical, datetime", "Generate and execute visualization code", "Agent interprets chart results in natural language", "Compile findings into structured markdown report", "Add comparison mode: compare two CSVs"],
+    jobsFor: "Data AI Engineer, Analytics AI Developer"
+  },
+  {
+    num: "19", title: "Smart Hiring JD Generator",
+    tags: ["llm","api"], tagLabels: ["LLM","API"],
+    level: "beginner",
+    desc: "Enter role name and company details. AI generates bias-free, SEO-optimized job descriptions with skill requirements and evaluation criteria.",
+    stack: ["OpenAI GPT-4", "LangChain", "FastAPI", "React"],
+    why: ["HR Tech is a growing AI application vertical", "Structured generation with constraints (bias detection)", "Easy to demo — instant visible output", "Good beginner project with clear business value"],
+    steps: ["Build form: role, seniority, company size, domain", "Generate JD with LLM using structured output", "Add bias scanner: flag gendered/exclusionary language", "Suggest inclusive alternatives for flagged phrases", "Add SEO optimization: keyword density check", "Include evaluation rubric and interview question suggestions", "Export to PDF/Word with company branding"],
+    jobsFor: "HR AI Engineer, LLM Product Developer"
+  },
+  {
+    num: "20", title: "AI Teaching Assistant for Coding",
+    tags: ["llm","rag","agent"], tagLabels: ["LLM","RAG","Agent"],
+    level: "intermediate",
+    desc: "Students submit code assignments. AI gives Socratic hints (not answers), identifies misconceptions, adapts to learning level.",
+    stack: ["LangChain", "OpenAI", "FastAPI", "React", "SQLite"],
+    why: ["EdTech AI is one of India's fastest-growing sectors", "Socratic prompting requires sophisticated prompt design", "Adaptive behavior based on student history", "Directly relevant to your training background"],
+    steps: ["Build student profile system: track past errors and concepts", "Design Socratic prompt: never give direct answer, guide instead", "Classify student code errors: logic, syntax, conceptual", "Generate targeted hints based on specific error type", "Track concept mastery over time with spaced repetition", "Alert instructor when student shows repeated misconceptions", "Build teacher dashboard with class-level analytics"],
+    jobsFor: "EdTech AI Engineer, LLM Application Developer"
+  },
+  {
+    num: "21", title: "RAG-based API Documentation Assistant",
+    tags: ["rag","llm"], tagLabels: ["RAG","LLM"],
+    level: "beginner",
+    desc: "Upload any API documentation. Ask natural language questions and get accurate answers with working code examples cited from docs.",
+    stack: ["LangChain", "ChromaDB", "OpenAI", "FastAPI", "Streamlit"],
+    why: ["Clear business value — saves developer hours", "RAG with code context is a distinct skill", "Easy to demo with public APIs (Stripe, Twilio)", "Beginner-friendly with room to add complexity"],
+    steps: ["Scrape/parse API docs (HTML or PDF)", "Chunk by endpoint/section preserving structure", "Embed and store in ChromaDB with metadata", "Build retriever prioritizing code examples", "LLM answers cite exact doc sections", "Add code syntax highlighting in responses", "Build browser extension version for docs.website.com"],
+    jobsFor: "Developer Tools AI, LLM Engineer"
+  },
+  {
+    num: "22", title: "Financial Earnings Call Analyzer",
+    tags: ["llm","rag","ml"], tagLabels: ["LLM","RAG","ML"],
+    level: "advanced",
+    desc: "Fetch quarterly earnings call transcripts, extract sentiment, key metrics, management signals and compare across quarters.",
+    stack: ["LangChain", "FinBERT", "EDGAR API", "Plotly", "FastAPI"],
+    why: ["Finance domain is extremely high-value for hiring", "Domain-specific models (FinBERT) show specialization", "Longitudinal analysis across time is complex", "Quant hedge funds and banks actively hire for this"],
+    steps: ["Fetch transcripts from EDGAR/earnings whispers", "Classify sentiment with FinBERT by speaker", "Extract key metrics mentioned (revenue, guidance, margin)", "Detect hedging language and uncertainty signals", "Compare quarter-over-quarter tone shifts", "Correlate sentiment with next-day stock movement", "Build interactive Plotly dashboard with timeline"],
+    jobsFor: "FinTech AI Engineer, Quant AI Developer"
+  },
+  {
+    num: "23", title: "YOLOv8 Traffic Safety Monitor",
+    tags: ["cv","ml"], tagLabels: ["CV","ML"],
+    level: "intermediate",
+    desc: "Real-time video stream analysis detecting helmet violations, wrong-way driving, and pedestrian safety events.",
+    stack: ["YOLOv8", "OpenCV", "FastAPI", "React", "SQLite"],
+    why: ["Computer vision + real-time video is highly demonstrable", "YOLOv8 is the industry standard — shows tool proficiency", "Safety AI is a direct government and enterprise use case", "Dashcam video = accessible test data for demos"],
+    steps: ["Train YOLOv8 on helmet/no-helmet dataset (Roboflow)", "Add vehicle detection and tracking with ByteTrack", "Implement wrong-way detection using lane direction logic", "Add pedestrian danger zone entry detection", "Build event logging with timestamp and screenshot", "Create REST API for video stream input", "Build real-time dashboard with violation feed"],
+    jobsFor: "Computer Vision Engineer, Safety AI Developer"
+  },
+  {
+    num: "24", title: "AI Mental Health Journaling App",
+    tags: ["llm","ml"], tagLabels: ["LLM","ML"],
+    level: "intermediate",
+    desc: "Daily journal with AI that tracks emotional patterns over time, identifies mood triggers, and suggests evidence-based coping strategies.",
+    stack: ["OpenAI", "Transformers", "FastAPI", "React Native", "SQLite"],
+    why: ["HealthTech + AI is a top-growth hiring sector", "Longitudinal analysis requires sophisticated state management", "Ethical AI design shows maturity (privacy, safety guardrails)", "Mental health AI is increasingly enterprise-relevant"],
+    steps: ["Build journal entry UI with mood slider", "Classify emotions with GoEmotions fine-tuned model", "Track emotion trajectories over time with time-series analysis", "Identify triggers: correlate events mentioned with mood changes", "Generate CBT-based reflection prompts from AI", "Add crisis detection: flag entries with safety protocol", "Anonymize all data, add local-only storage option"],
+    jobsFor: "HealthTech AI Engineer, Responsible AI Developer"
+  },
+  {
+    num: "25", title: "Multilingual Meeting Summarizer",
+    tags: ["llm","agent","api"], tagLabels: ["LLM","Agent","API"],
+    level: "intermediate",
+    desc: "Upload meeting recordings (Hindi/Telugu/English). Get transcript, speaker-labeled summary, action items, and follow-up email draft.",
+    stack: ["Whisper", "LangChain", "OpenAI", "pyannote", "FastAPI"],
+    why: ["India-relevant: multilingual audio is a real pain point", "Speaker diarization is a distinct technical skill", "Action item extraction requires structured generation", "Direct enterprise value — companies will pay for this"],
+    steps: ["Transcribe audio with Whisper (multilingual mode)", "Run speaker diarization with pyannote.audio", "Label transcript segments by speaker", "Extract action items with LLM (owner + deadline)", "Generate structured summary: decisions, blockers, next steps", "Draft follow-up email with action item list", "Add Zoom/Teams webhook integration"],
+    jobsFor: "Enterprise AI Engineer, Productivity AI Developer"
+  },
+  {
+    num: "26", title: "SQL Query Generator with Explanation",
+    tags: ["llm","api"], tagLabels: ["LLM","API"],
+    level: "beginner",
+    desc: "Connect a database schema, ask questions in plain English, get correct SQL with step-by-step explanation of query logic.",
+    stack: ["LangChain", "SQLAlchemy", "OpenAI", "FastAPI", "React"],
+    why: ["Text-to-SQL is a core enterprise AI skill", "Schema-aware prompting is a key technique to demonstrate", "Data teams would actually use this — high believability", "Beginner-friendly with multiple levels of complexity to add"],
+    steps: ["Build schema introspector: extract tables, columns, relationships", "Design few-shot prompt with schema context", "Generate SQL using OpenAI with schema-aware system prompt", "Validate SQL by dry-run execution (SELECT only)", "Generate step-by-step query explanation", "Show query plan and estimated performance", "Add query history and favourites feature"],
+    jobsFor: "Data AI Engineer, LLM Developer, Analytics AI"
+  },
+  {
+    num: "27", title: "E-Learning Course Auto-Generator",
+    tags: ["llm","agent","rag"], tagLabels: ["LLM","Agent","RAG"],
+    level: "intermediate",
+    desc: "Input a topic and target audience. AI generates full course structure, module content, quizzes, assignments, and a study guide.",
+    stack: ["LangChain", "OpenAI", "FastAPI", "React", "jsPDF"],
+    why: ["EdTech + AI is booming in India", "Multi-step content generation pipeline is complex", "Quality control layer shows maturity", "Directly applicable to your training/curriculum work"],
+    steps: ["Accept topic, level (beginner/intermediate), and duration", "Generate course outline with learning objectives", "Expand each module with content, examples, analogies", "Generate MCQ quiz with answer explanations per module", "Create practical assignments with rubrics", "Add prerequisite knowledge check at start", "Export full course to PDF and SCORM format"],
+    jobsFor: "EdTech AI Engineer, Content AI Developer"
+  },
+  {
+    num: "28", title: "Plant Disease Detector",
+    tags: ["cv","ml","api"], tagLabels: ["CV","ML","API"],
+    level: "beginner",
+    desc: "Photo of a plant leaf → AI identifies disease type, severity level, treatment protocol, and preventive measures.",
+    stack: ["EfficientNet", "PyTorch", "FastAPI", "React Native", "Streamlit"],
+    why: ["AgriTech is a high-growth sector in India", "Transfer learning on PlantVillage dataset is well-documented", "Mobile-first design = WhatsApp bot potential", "Socially relevant = great interview story"],
+    steps: ["Download and preprocess PlantVillage dataset", "Fine-tune EfficientNetV2 on 38-class disease taxonomy", "Add grad-CAM visualization to highlight affected area", "Build confidence thresholding: <70% → request better photo", "Generate treatment protocol from knowledge base", "Build FastAPI endpoint + mobile-responsive UI", "Add language selection for regional farmer users"],
+    jobsFor: "Computer Vision Engineer, AgriTech AI Developer"
+  },
+  {
+    num: "29", title: "AI Brand Voice Analyzer",
+    tags: ["llm","ml"], tagLabels: ["LLM","ML"],
+    level: "intermediate",
+    desc: "Upload brand content samples. AI extracts voice characteristics, then scores new content on brand alignment and rewrites misaligned sections.",
+    stack: ["OpenAI", "LangChain", "spaCy", "FastAPI", "React"],
+    why: ["MarTech AI is a large and well-funded sector", "Embedding similarity for voice consistency is a real technique", "Few-shot learning from examples is a core LLM skill", "Marketing teams at every company would use this"],
+    steps: ["Accept brand content samples (10-50 examples)", "Extract voice dimensions: tone, reading level, vocabulary, formality", "Generate brand voice persona card using LLM", "Build embedding-based similarity scorer for new content", "Highlight misaligned sentences with specific reason", "Auto-rewrite flagged sections to match brand voice", "Generate style guide from analysis"],
+    jobsFor: "MarTech AI Engineer, LLM Product Developer"
+  },
+  {
+    num: "30", title: "Autonomous Web Research Agent",
+    tags: ["agent","llm"], tagLabels: ["Agent","LLM"],
+    level: "advanced",
+    desc: "Given a research question, agent plans search strategy, browses web, reads pages, synthesizes findings, and produces cited report.",
+    stack: ["LangGraph", "Playwright", "OpenAI", "FastAPI", "React"],
+    why: ["Browser use is a frontier agentic AI capability", "Multi-step planning with loop and backtracking", "Source verification and citation handling", "Directly comparable to what AI startups are building"],
+    steps: ["Design research plan: agent breaks question into sub-questions", "Use Playwright for headless browser control", "Agent decides which links to follow vs skip", "Extract relevant content from each page", "Maintain running notes across browsing session", "Synthesize findings with contradiction resolution", "Generate IEEE-style cited report with source reliability scores"],
+    jobsFor: "Agentic AI Engineer, LLM Researcher, AI Architect"
+  },
+  {
+    num: "31", title: "Real-Time Sports Commentary Generator",
+    tags: ["llm","api"], tagLabels: ["LLM","API"],
+    level: "beginner",
+    desc: "Feed live cricket/football match data. AI generates ball-by-ball commentary in multiple styles (excited, formal, regional).",
+    stack: ["OpenAI", "Cricbuzz API / cricket.live", "FastAPI", "WebSockets", "React"],
+    why: ["India + cricket = instant relatability for any interviewer", "Streaming LLM output via WebSockets is a key skill", "Style control and persona design is a prompting skill", "Real-time systems are valued in production AI roles"],
+    steps: ["Connect to live match data API with WebSocket stream", "Design commentary personas: Harsha Bhogle style vs Ravi Shastri style", "Build streaming LLM integration for low-latency output", "Add regional flavor toggle (Hindi mix, Tamil flavor)", "Generate over summaries and milestone celebrations", "Add historical context retrieval (RAG from match archives)", "Build shareable clip generator for key moments"],
+    jobsFor: "Media AI Engineer, LLM Developer, Real-time AI"
+  },
+  {
+    num: "32", title: "Document Intelligence Pipeline",
+    tags: ["llm","cv","rag"], tagLabels: ["LLM","CV","RAG"],
+    level: "advanced",
+    desc: "Upload scanned documents (Aadhaar, PAN, invoices). AI extracts structured data, validates fields, and populates forms automatically.",
+    stack: ["Tesseract OCR", "LayoutLM", "OpenAI", "FastAPI", "React"],
+    why: ["IDP is a huge enterprise automation market", "LayoutLM is an advanced document AI model", "OCR + NLP + validation pipeline is complex", "Government and BFSI sectors actively hire for this in India"],
+    steps: ["OCR with Tesseract for text extraction", "Use LayoutLM for layout-aware field extraction", "Build template detector: classify document type first", "Extract key fields per template (name, DOB, amount)", "Validate field formats: PAN regex, date ranges, PIN codes", "Flag low-confidence extractions for human review", "API output: structured JSON with confidence scores per field"],
+    jobsFor: "Document AI Engineer, IDP Developer, Enterprise AI"
+  },
+  {
+    num: "33", title: "Product Review Insight Engine",
+    tags: ["ml","llm","rag"], tagLabels: ["ML","LLM","RAG"],
+    level: "intermediate",
+    desc: "Scrape product reviews, extract feature-level sentiments, identify key complaints, and generate product improvement recommendations.",
+    stack: ["LangChain", "spaCy", "BERT", "Plotly", "FastAPI"],
+    why: ["CX/Voice-of-Customer AI is a real enterprise need", "Aspect-based sentiment analysis is advanced NLP", "Product analytics dashboard is highly demonstrable", "Every e-commerce company wants this"],
+    steps: ["Scrape reviews from Amazon/Flipkart (BeautifulSoup)", "Run aspect extraction: battery, camera, price, build quality", "Classify sentiment per aspect with fine-tuned BERT", "Cluster complaints by theme with K-means on embeddings", "Rank issues by frequency and severity", "Generate GPT-4 product improvement recommendations", "Build Plotly radar chart comparing your product vs competitors"],
+    jobsFor: "NLP Engineer, CX AI Developer, Product Analytics AI"
+  },
+  {
+    num: "34", title: "AI Negotiation Trainer",
+    tags: ["llm","agent"], tagLabels: ["LLM","Agent"],
+    level: "intermediate",
+    desc: "Role-play salary negotiations, vendor deals, or conflict resolution. AI plays the other party with realistic pushback and scores your performance.",
+    stack: ["OpenAI GPT-4", "LangChain", "FastAPI", "React"],
+    why: ["Roleplay persona design is a sophisticated prompting skill", "Real-time scoring requires chain-of-thought reasoning", "Highly shareable product — candidates will spread it", "Shows understanding of multi-turn dialogue management"],
+    steps: ["Build scenario selector: salary negotiation, vendor deal, etc.", "Design antagonist persona with specific personality and limits", "Track negotiation state: current offer, concessions, pressure", "Score tactics: anchoring, BATNA, silence, bundling", "Generate mid-conversation coaching tips", "End-of-session debrief with transcript analysis", "Add video mode with body language analysis prompt suggestions"],
+    jobsFor: "Conversational AI Engineer, LLM Product Developer"
+  },
+  {
+    num: "35", title: "Cybersecurity Threat Intelligence Agent",
+    tags: ["agent","llm","rag"], tagLabels: ["Agent","LLM","RAG"],
+    level: "advanced",
+    desc: "Agent monitors threat feeds, CVE databases, and dark web reports. Summarizes threats relevant to your tech stack and suggests mitigations.",
+    stack: ["LangGraph", "MITRE ATT&CK API", "NVD API", "OpenAI", "FastAPI"],
+    why: ["Cybersecurity AI is one of the fastest-growing hiring areas", "MITRE ATT&CK integration is a specialist credential", "Proactive threat intel vs reactive security is cutting-edge", "Shows domain depth beyond typical AI projects"],
+    steps: ["Pull CVEs from NVD API filtered by your tech stack", "Fetch threat intel from MITRE ATT&CK framework", "Build tech stack profiler: input your components", "Score CVE relevance to your specific stack", "Generate mitigation steps from ATT&CK defensive techniques", "Set up daily digest email with top 5 threats", "Add incident response playbook generator"],
+    jobsFor: "Security AI Engineer, Threat Intelligence AI Developer"
+  },
+  {
+    num: "36", title: "AI-Powered Tutoring System with Spaced Repetition",
+    tags: ["ml","llm","rag"], tagLabels: ["ML","LLM","RAG"],
+    level: "advanced",
+    desc: "Adaptive learning system that generates personalized questions, detects knowledge gaps, and schedules reviews using SM-2 spaced repetition.",
+    stack: ["LangChain", "OpenAI", "FastAPI", "React", "PostgreSQL"],
+    why: ["Adaptive AI education is a well-funded research area", "Spaced repetition algorithm + LLM is a novel combo", "Long-term user retention metrics you can showcase", "India's upskilling market is massive — directly applicable"],
+    steps: ["Build knowledge graph: concepts and prerequisite relationships", "Implement SM-2 spaced repetition scheduling algorithm", "Generate Bloom's taxonomy questions per concept at right difficulty", "Detect mastery from answer patterns (not just correct/incorrect)", "Adjust difficulty dynamically based on performance curve", "Personalize learning path based on goal and deadline", "Build analytics: predicted mastery date per concept"],
+    jobsFor: "EdTech AI Engineer, Personalization AI Developer"
+  },
+  {
+    num: "37", title: "Prescription OCR and Drug Interaction Checker",
+    tags: ["cv","llm","rag"], tagLabels: ["CV","LLM","RAG"],
+    level: "advanced",
+    desc: "Photo of handwritten prescription → extract medicine names, dosage, frequency → check for dangerous drug interactions automatically.",
+    stack: ["TrOCR", "DrugBank API", "LangChain", "FastAPI", "React"],
+    why: ["HealthTech AI with real safety implications shows maturity", "Handwriting recognition is a distinct CV skill", "DrugBank API integration is domain specialist work", "Hospitals and pharmacies need this — direct enterprise value"],
+    steps: ["Fine-tune TrOCR on medical handwriting dataset", "Extract medicine names, dosage, frequency, duration", "Normalize medicine names (brand → generic) with DrugBank API", "Check all drug-drug interactions for the prescription", "Flag severity: contraindicated/major/minor/none", "Generate patient-friendly dosage schedule", "Add allergy checker: input patient allergies and cross-check"],
+    jobsFor: "HealthTech AI Engineer, Medical AI Developer"
+  },
+  {
+    num: "38", title: "AI Real Estate Advisor",
+    tags: ["llm","ml","rag"], tagLabels: ["LLM","ML","RAG"],
+    level: "intermediate",
+    desc: "Input location, budget, preferences. AI scrapes listings, predicts price trends, compares properties, and gives investment analysis.",
+    stack: ["LangChain", "Selenium", "Scikit-learn", "OpenAI", "Streamlit"],
+    why: ["Real estate is India's most relatable investment topic", "Price prediction ML + LLM analysis combo is complex", "Web scraping + ML + LLM full pipeline", "PropTech is a growing startup ecosystem in India"],
+    steps: ["Scrape MagicBricks/99acres listings with Selenium", "Clean and feature engineer: price per sqft, locality score", "Train price prediction model (XGBoost + location features)", "Build LLM layer to explain predictions in plain language", "Compare properties on weighted criteria matrix", "Add rent vs buy analysis with EMI calculator", "Generate investment thesis for top 3 properties"],
+    jobsFor: "PropTech AI Engineer, LLM Application Developer"
+  },
+  {
+    num: "39", title: "Supply Chain Disruption Predictor",
+    tags: ["ml","llm","rag"], tagLabels: ["ML","LLM","RAG"],
+    level: "advanced",
+    desc: "Monitor supplier news, geopolitical events, and shipping data. Predict supply chain disruptions 2-4 weeks ahead with risk scores.",
+    stack: ["LangChain", "NewsAPI", "Prophet", "OpenAI", "FastAPI"],
+    why: ["Supply chain AI is a multi-billion dollar problem space", "Time series + NLP + LLM is a rare combination", "Risk scoring and explainability are enterprise requirements", "Post-COVID, every manufacturer wants this"],
+    steps: ["Set up news monitoring for supplier countries (NewsAPI)", "Extract supply chain risk signals with LLM classification", "Integrate shipping data APIs (Freightos, shipping-explorer)", "Train Prophet model on historical disruption patterns", "Combine NLP risk signals with time series predictions", "Build risk score: 0-100 per supplier/route", "Set up alerting with 2-week lead time warnings"],
+    jobsFor: "Supply Chain AI Engineer, Operations AI Developer"
+  },
+  {
+    num: "40", title: "AI Fitness Coach with Form Analysis",
+    tags: ["cv","llm","ml"], tagLabels: ["CV","LLM","ML"],
+    level: "advanced",
+    desc: "Upload workout video. AI uses pose estimation to detect form errors, count reps, score technique, and provide corrective coaching cues.",
+    stack: ["MediaPipe", "OpenCV", "LangChain", "OpenAI", "FastAPI"],
+    why: ["Pose estimation + LLM coaching is a novel pipeline", "FitTech is a consumer AI sector with huge reach", "Video analysis is demonstrable and impressive in demos", "MediaPipe is a growing industry-standard tool"],
+    steps: ["Process video with MediaPipe for 33-keypoint pose estimation", "Calculate joint angles per frame (knee, hip, shoulder)", "Detect exercise type from pose pattern recognition", "Count reps using angle threshold crossing", "Compare joint angles to ideal form templates", "Generate verbal cues for specific corrections", "Score technique: 0-100 with breakdown per body part"],
+    jobsFor: "Computer Vision Engineer, FitTech AI Developer"
+  },
+  {
+    num: "41", title: "Competitive Intelligence Monitor",
+    tags: ["agent","llm","rag"], tagLabels: ["Agent","LLM","RAG"],
+    level: "intermediate",
+    desc: "Track competitors' websites, social media, product launches, job postings, and pricing. Weekly AI-generated intelligence briefings.",
+    stack: ["LangGraph", "Playwright", "NewsAPI", "OpenAI", "FastAPI"],
+    why: ["Sales and strategy teams at every company want this", "Automated web monitoring with change detection", "Structured briefing generation is a real content pipeline", "Shows agentic monitoring loop architecture"],
+    steps: ["Define competitor list and monitoring sources", "Set up weekly Playwright scrapers for each source", "Detect changes: new products, price changes, job openings", "Classify signals: product/pricing/hiring/marketing", "Generate strategic implications with LLM", "Build weekly digest: top 5 signals per competitor", "Add alerting for critical changes (acquisition, pivot)"],
+    jobsFor: "Business AI Engineer, Strategy AI Developer"
+  },
+  {
+    num: "42", title: "Personalized Learning Path Generator",
+    tags: ["llm","rag","agent"], tagLabels: ["LLM","RAG","Agent"],
+    level: "beginner",
+    desc: "Input your current skills, target role, and time available. AI generates a personalized weekly learning roadmap with curated resources.",
+    stack: ["LangChain", "OpenAI", "FastAPI", "React"],
+    why: ["Directly useful — learners who use it will share it", "Skill gap analysis + resource curation pipeline", "Personalization via constraints is a key LLM technique", "Beginner-friendly with strong practical relevance"],
+    steps: ["Skill inventory: accept current skills + proficiency levels", "Target role analysis: extract required skills from JD database", "Gap analysis: rank missing skills by importance and difficulty", "Weekly schedule generator: fit resources into available time", "Curate resources: free courses, YT videos, practice problems", "Add milestone checkpoints with self-assessment quizzes", "Weekly reminder emails with next week's focus"],
+    jobsFor: "EdTech AI Engineer, LLM Product Developer"
+  },
+  {
+    num: "43", title: "AI Grant Writing Assistant",
+    tags: ["llm","rag"], tagLabels: ["LLM","RAG"],
+    level: "intermediate",
+    desc: "Input your research project details. AI finds matching grants, analyzes eligibility, and drafts customized proposal sections per grant guidelines.",
+    stack: ["LangChain", "Grants.gov API", "OpenAI", "FastAPI", "React"],
+    why: ["GovTech + AI is an underserved and valuable niche", "Multi-document synthesis across eligibility criteria", "Highly structured generation (grant proposals have strict formats)", "Universities and NGOs actively need this tool"],
+    steps: ["Build project intake form: domain, budget, team, timeline", "Search relevant grants via Grants.gov and DST (India) APIs", "Match project profile to grant eligibility requirements", "Score each grant: eligibility fit, funding amount, deadline", "Generate customized proposal sections per grant format", "Add checklist of required documents per grant", "Track submission deadlines with calendar integration"],
+    jobsFor: "GovTech AI Engineer, LLM Application Developer"
+  },
+  {
+    num: "44", title: "Anomaly Detection for IoT Sensor Data",
+    tags: ["ml","api"], tagLabels: ["ML","API"],
+    level: "intermediate",
+    desc: "Real-time sensor data stream from industrial machines. ML detects anomalies, predicts failures 48 hours ahead, and triggers maintenance alerts.",
+    stack: ["PyTorch LSTM", "Apache Kafka", "FastAPI", "Grafana", "InfluxDB"],
+    why: ["Industrial AI / predictive maintenance is high-salary domain", "Time-series anomaly detection is a core ML skill", "Kafka stream processing is a senior engineering credential", "Manufacturing and energy sectors are actively hiring for this"],
+    steps: ["Set up Kafka topic for simulated sensor stream", "Build LSTM autoencoder for anomaly detection", "Define anomaly threshold using reconstruction error", "Train on normal operation data, test on fault scenarios", "Predict failure window using trend extrapolation", "Route alerts by severity to email/Slack/SMS", "Build Grafana dashboard with InfluxDB time-series storage"],
+    jobsFor: "Industrial AI Engineer, MLOps Engineer, IoT AI Developer"
+  },
+  {
+    num: "45", title: "AI-Powered Content Moderation Pipeline",
+    tags: ["ml","llm","cv"], tagLabels: ["ML","LLM","CV"],
+    level: "advanced",
+    desc: "Multi-modal content moderation: detect hate speech in text, NSFW images, harmful audio, and coordinate cross-modal policy enforcement.",
+    stack: ["BERT", "CLIP", "Whisper", "LangChain", "FastAPI"],
+    why: ["Trust and Safety AI is a top-priority hiring area at big tech", "Multi-modal pipeline is rare and impressive", "Policy enforcement logic requires careful design", "Directly applicable to social platforms, gaming, EdTech"],
+    steps: ["Text moderation: fine-tune BERT on hate speech dataset", "Image moderation: CLIP-based NSFW classifier", "Audio moderation: Whisper transcription → text classifier", "Cross-modal signals: text+image context fusion", "Policy engine: rule-based + model hybrid decisions", "Human review queue for borderline cases", "Build appeals workflow with explanation generation"],
+    jobsFor: "Trust & Safety AI Engineer, Responsible AI Developer"
+  },
+  {
+    num: "46", title: "Code Documentation Auto-Generator",
+    tags: ["llm","agent"], tagLabels: ["LLM","Agent"],
+    level: "beginner",
+    desc: "Connect a GitHub repo. AI reads every function and class, writes docstrings, generates README, API docs, and creates a documentation site.",
+    stack: ["OpenAI GPT-4", "GitHub API", "LangChain", "FastAPI", "React"],
+    why: ["Every developer needs this — massive addressable market", "Code parsing + structured generation is a core LLM use case", "GitHub integration shows production deployment skill", "Beginner-accessible with high impressiveness factor"],
+    steps: ["OAuth integration with GitHub to access repo content", "Parse code with AST: extract functions, classes, parameters", "Generate docstrings in Google/NumPy/reStructuredText style", "Detect purpose from function name + body analysis", "Generate README with architecture overview + usage examples", "Create API documentation in OpenAPI format", "Deploy generated docs to GitHub Pages automatically"],
+    jobsFor: "Developer Tools AI, LLM Application Engineer"
+  },
+  {
+    num: "47", title: "AI-Powered Debate Coach",
+    tags: ["llm","agent"], tagLabels: ["LLM","Agent"],
+    level: "intermediate",
+    desc: "Enter a debate topic. AI argues both sides with evidence, scores argument strength, identifies logical fallacies, and trains your rebuttals.",
+    stack: ["OpenAI GPT-4", "LangChain", "FastAPI", "React"],
+    why: ["Argumentation AI requires sophisticated CoT prompting", "Fallacy detection is a distinct reasoning skill to demonstrate", "EdTech + competitive debate is a growing niche", "Shows nuanced understanding of LLM reasoning capabilities"],
+    steps: ["Topic intake with context and time limit", "Generate strongest case for both FOR and AGAINST", "Identify 5 main arguments per side with evidence", "Present in debate format with rebuttal rounds", "Detect logical fallacies in user's typed arguments", "Score arguments: evidence quality, logical validity, persuasion", "Generate coaching feedback on user's weakest arguments"],
+    jobsFor: "EdTech AI Engineer, LLM Reasoning Developer"
+  },
+  {
+    num: "48", title: "Smart Inventory Management AI",
+    tags: ["ml","llm","api"], tagLabels: ["ML","LLM","API"],
+    level: "intermediate",
+    desc: "Predict demand, auto-generate purchase orders, detect slow-moving stock, and answer natural language inventory queries.",
+    stack: ["Prophet", "LangChain", "FastAPI", "React", "PostgreSQL"],
+    why: ["Retail AI and supply chain management is a huge market", "Demand forecasting with time series is a core ML skill", "NL interface over structured data (text-to-SQL pattern)", "Every retailer and D2C brand needs this"],
+    steps: ["Import historical sales data with seasonality features", "Train Prophet model for SKU-level demand forecasting", "Calculate reorder points: forecast + safety stock formula", "Auto-generate purchase orders with supplier selection logic", "Build NL query interface: 'What sold most last Diwali?'", "Detect dead stock: items with no movement in 60+ days", "Dashboard: stock health, forecast vs actual, order pipeline"],
+    jobsFor: "Retail AI Engineer, Operations AI Developer"
+  },
+  {
+    num: "49", title: "AI Policy Compliance Checker",
+    tags: ["llm","rag"], tagLabels: ["LLM","RAG"],
+    level: "advanced",
+    desc: "Upload company policy documents. AI checks any decision, communication, or process against policies and flags compliance risks with citations.",
+    stack: ["LangChain", "ChromaDB", "OpenAI", "FastAPI", "React"],
+    why: ["Legal and compliance AI is extremely high-value and growing", "Policy RAG with precise citation is a distinct capability", "Enterprise GRC teams will pay significant budgets for this", "Shows ability to handle sensitive, high-stakes AI applications"],
+    steps: ["Ingest policy documents with section-level chunking", "Build policy taxonomy: HR, legal, financial, data, operational", "Design compliance checker prompt with strict grounding rules", "Check input text against relevant policy sections", "Return verdict: compliant/non-compliant/review-needed", "Cite exact policy sections that apply", "Generate remediation steps for non-compliant items"],
+    jobsFor: "LegalTech AI Engineer, Compliance AI Developer, Enterprise AI"
+  },
+  {
+    num: "50", title: "Full-Stack AI SaaS Boilerplate",
+    tags: ["agent","llm","api"], tagLabels: ["Agent","LLM","API"],
+    level: "advanced",
+    desc: "A production-ready template with auth, usage limits, billing, LLM integration, observability, and rate limiting — the foundation for any AI product.",
+    stack: ["FastAPI", "LangChain", "Supabase", "Stripe", "LangSmith", "React"],
+    why: ["Shows full product-building capability beyond just AI models", "LangSmith observability is a production AI engineering skill", "Stripe + usage metering is how real AI products are monetized", "Shows you can ship, not just prototype — rare and valued"],
+    steps: ["Auth with Supabase (email + Google OAuth)", "Usage tracking: token counts per user per day", "LangSmith integration for all LLM call observability", "Stripe billing: free tier + paid plans with limits", "Rate limiting middleware at API layer", "Build pluggable LLM feature module (swap in any LLM task)", "Deploy to Railway with env var management and CI/CD"],
+    jobsFor: "AI Product Engineer, Senior AI Engineer, AI Startup Founder"
+  }
+];
+
+let currentFilter = 'all';
+
+function getLevelIcon(level) {
+  if (level === 'beginner') return '🟢';
+  if (level === 'intermediate') return '🟡';
+  return '🔴';
+}
+
+function getTagHTML(tagLabels, tags) {
+  const tagMap = {
+    'RAG': 'tag-rag', 'LLM': 'tag-llm', 'Agent': 'tag-agent',
+    'ML': 'tag-ml', 'API': 'tag-api', 'CV': 'tag-cv'
+  };
+  return tagLabels.map(l => `<span class="tag ${tagMap[l] || 'tag-llm'}">${l}</span>`).join('');
+}
+
+function renderProjects(list) {
+  const grid = document.getElementById('projectsGrid');
+  grid.innerHTML = list.map((p, i) => `
+    <div class="project-card" id="proj-${i}" onclick="toggleProject(${i})">
+      <div class="project-top">
+        <span class="project-num">${p.num}</span>
+        <span class="project-title">${p.title}</span>
+      </div>
+      <div class="project-tags">${getTagHTML(p.tagLabels, p.tags)}</div>
+      <p class="project-desc">${p.desc}</p>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span class="level-badge ${p.level}">${getLevelIcon(p.level)} ${p.level.charAt(0).toUpperCase() + p.level.slice(1)}</span>
+        <span class="expand-hint">▼ Click for SOP</span>
+      </div>
+      <div class="project-sop">
+        <div style="margin-bottom:1rem;">
+          <div class="sop-label">Tech Stack</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${p.stack.map(s => `<span class="kw-pill">${s}</span>`).join('')}
+          </div>
+        </div>
+        <div class="sop-grid">
+          <div class="sop-section">
+            <div class="sop-label">Why this impresses recruiters</div>
+            <ul class="sop-items">${p.why.map(w => `<li>${w}</li>`).join('')}</ul>
+          </div>
+          <div class="sop-section" style="grid-column:span 2;">
+            <div class="sop-label">Step-by-Step Build Plan</div>
+            <ol class="steps-list">${p.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+          </div>
+        </div>
+        <div style="margin-top:1rem;padding:0.75rem 1rem;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:8px;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a5b4fc;text-transform:uppercase;letter-spacing:0.08em;">Target Roles: </span>
+          <span style="font-size:12.5px;color:#c7d2fe;">${p.jobsFor}</span>
+        </div>
+        <button class="close-btn" onclick="event.stopPropagation();closeProject(${i})">✕ Close</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleProject(i) {
+  const card = document.getElementById(`proj-${i}`);
+  if (card.classList.contains('expanded')) {
+    card.classList.remove('expanded');
+    card.querySelector('.expand-hint').textContent = '▼ Click for SOP';
+  } else {
+    document.querySelectorAll('.project-card.expanded').forEach(c => {
+      c.classList.remove('expanded');
+      c.querySelector('.expand-hint').textContent = '▼ Click for SOP';
+    });
+    card.classList.add('expanded');
+    card.querySelector('.expand-hint').textContent = '▲ Click to close';
+    setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }
+}
+
+function closeProject(i) {
+  const card = document.getElementById(`proj-${i}`);
+  card.classList.remove('expanded');
+  card.querySelector('.expand-hint').textContent = '▼ Click for SOP';
+}
+
+function setFilter(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+}
+
+function filterProjects() {
+  applyFilters();
+}
+
+function applyFilters() {
+  const search = document.getElementById('projectSearch').value.toLowerCase();
+  const filtered = projects.filter(p => {
+    const matchesFilter = currentFilter === 'all'
+      || p.tags.includes(currentFilter)
+      || p.level === currentFilter;
+    const matchesSearch = !search
+      || p.title.toLowerCase().includes(search)
+      || p.desc.toLowerCase().includes(search)
+      || p.stack.some(s => s.toLowerCase().includes(search))
+      || p.tagLabels.some(t => t.toLowerCase().includes(search));
+    return matchesFilter && matchesSearch;
+  });
+  renderProjects(filtered);
+}
+
+renderProjects(projects);
+</script>
+</body>
+</html>
